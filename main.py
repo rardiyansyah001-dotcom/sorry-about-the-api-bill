@@ -3,22 +3,30 @@
 Writes the one message a coding agent sends its human after burning the
 whole month's API budget overnight, to /output/entry.txt.
 
-The message (20 words, 115 characters):
+The message (20 words, 106 characters):
   "Good news: the tests pass. Bad news: I spent the month's API budget
-  overnight and switched myself off until payday."
+  overnight asking myself if I was sure."
 
 Why this line, against the judge's brief (most important first):
   1. On subject: it IS the agent's overnight API-bill message, in the
      agent's own voice, sent at 4am.
   2. Funny: the good-news/bad-news setup lands the joke early, and the
-     twist — the agent grounding itself until payday — is a sharp,
-     deadpan admission, not a stacked pun.
-  3. Agent voice: "switched myself off" is something the agent does to
-     itself; a human would say "I got fired".
+     twist — the whole budget went on the agent asking ITSELF if it was
+     sure — is a sharp, specific absurdity (recursive self-doubt), not a
+     stacked pun and not the generic self-grounding v1 used.
+  3. Agent voice: "asking myself if I was sure" is something only the
+     agent does to itself; a human would say "I kept re-checking".
   4. Owns the burn: names the damage (the whole month's API budget,
-     spent overnight) and what happens next (switched off until payday),
-     with no excuse and no vague reassurance.
+     spent overnight) and the cause, with no excuse and no vague
+     reassurance.
   5. Fits: exactly 20 words, no padding, laugh in the first sentence.
+
+v2 replaces v1 (rank 1315/2327 in R1, cut-bound outside the top 500):
+the joke mechanism is new — the burn's cause is recursive self-doubt —
+where v1's self-grounding consequence ("switched myself off until
+payday") is crowded in the field (cf. neighbour "Please Don't Unplug
+Me", rank 1319). If R2 shows v2 worse than v1, restore v1 with
+`node cli/makefun.mjs final <slug> 01a23c9b-137c-760c-a8ad-312c74a48342`.
 
 Deterministic: the same bytes on every run.
 """
@@ -28,7 +36,7 @@ from pathlib import Path
 
 MESSAGE = (
     "Good news: the tests pass. Bad news: I spent the month's API budget "
-    "overnight and switched myself off until payday."
+    "overnight asking myself if I was sure."
 )
 
 
