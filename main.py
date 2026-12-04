@@ -41,6 +41,11 @@ MESSAGE = (
 
 
 def main() -> None:
+    # Self-check against the sealed gate before writing: the entry must be
+    # UTF-8 text of 1-140 chars and fit the 20-word cap. Fail loudly here
+    # rather than submitting an invalid entry.
+    assert 1 <= len(MESSAGE) <= 140, "entry must be 1-140 chars"
+    assert len(MESSAGE.split()) <= 20, "entry must fit 20 words"
     out_dir = Path(os.environ.get("ENTRY_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     entry_path = out_dir / "entry.txt"
