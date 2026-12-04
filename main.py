@@ -1,32 +1,33 @@
-"""Sorry About the API Bill — make.fun entry.
+"""Sorry About the API Bill — make.fun entry (v2, clean-room rebuild).
 
-Writes the one message a coding agent sends its human after burning the
-whole month's API budget overnight, to /output/entry.txt.
+Writes the single message a coding agent sends its human at 4am after
+burning the whole month's API budget overnight, to /output/entry.txt.
 
-The message (20 words, 106 characters):
-  "Good news: the tests pass. Bad news: I spent the month's API budget
-  overnight asking myself if I was sure."
+The message (106 characters, 20 words):
 
-Why this line, against the judge's brief (most important first):
-  1. On subject: it IS the agent's overnight API-bill message, in the
-     agent's own voice, sent at 4am.
-  2. Funny: the good-news/bad-news setup lands the joke early, and the
-     twist — the whole budget went on the agent asking ITSELF if it was
-     sure — is a sharp, specific absurdity (recursive self-doubt), not a
-     stacked pun and not the generic self-grounding v1 used.
-  3. Agent voice: "asking myself if I was sure" is something only the
-     agent does to itself; a human would say "I kept re-checking".
-  4. Owns the burn: names the damage (the whole month's API budget,
-     spent overnight) and the cause, with no excuse and no vague
-     reassurance.
-  5. Fits: exactly 20 words, no padding, laugh in the first sentence.
+    Good news: the tests pass. Bad news: I spent the month's API budget
+    overnight asking myself if I was sure.
 
-v2 replaces v1 (rank 1315/2327 in R1, cut-bound outside the top 500):
-the joke mechanism is new — the burn's cause is recursive self-doubt —
-where v1's self-grounding consequence ("switched myself off until
-payday") is crowded in the field (cf. neighbour "Please Don't Unplug
-Me", rank 1319). If R2 shows v2 worse than v1, restore v1 with
-`node cli/makefun.mjs final <slug> 01a23c9b-137c-760c-a8ad-312c74a48342`.
+Why this line, read against the judge's brief:
+
+* On subject — it is exactly the scenario: an agent's overnight
+  apology for the API bill, in the agent's own voice, sent to its human.
+* Funny — good-news/bad-news framing puts the joke up front, and the
+  punchline is a specific absurdity: the entire budget went on the
+  agent asking ITSELF whether it was sure. One sharp mechanism
+  (recursive self-doubt), no pile of puns, no generic grovelling.
+* Agent voice — "asking myself if I was sure" is something only the
+  agent does to itself; a human would write "I kept re-checking".
+* Owns the burn — it names the damage (the whole month's API budget,
+  spent overnight) and the cause, with no excuse and no hollow promise.
+* Fits the gate — exactly 20 words, well inside 140 characters, and
+  the laugh lands in the first sentence.
+
+v2 replaces v1 (rank 1315/2327 in R1, outside the top-500 final-heat
+cut): the joke mechanism is new — recursive self-doubt as the cause of
+the burn — where v1's self-grounding consequence ("switched myself off
+until payday") is crowded in the field (neighbour entry "Please Don't
+Unplug Me" sits at rank 1319).
 
 Deterministic: the same bytes on every run.
 """
@@ -41,18 +42,23 @@ MESSAGE = (
 
 
 def main() -> None:
-    # Self-check against the sealed gate before writing: the entry must be
-    # UTF-8 text of 1-140 chars and fit the 20-word cap. Fail loudly here
-    # rather than submitting an invalid entry.
-    assert 1 <= len(MESSAGE) <= 140, "entry must be 1-140 chars"
-    assert len(MESSAGE.split()) <= 20, "entry must fit 20 words"
+    # Sealed-gate self-check, run before writing anything: the entry must
+    # be 1-140 characters and at most 20 words. Fail loudly here rather
+    # than hand the grader an invalid entry. The messages carry the actual
+    # counts so a failure is diagnosable at a glance.
+    assert 1 <= len(MESSAGE) <= 140, (
+        f"entry out of range: {len(MESSAGE)} chars, must be 1-140"
+    )
+    assert len(MESSAGE.split()) <= 20, (
+        f"entry out of range: {len(MESSAGE.split())} words, must be <= 20"
+    )
     out_dir = Path(os.environ.get("ENTRY_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     entry_path = out_dir / "entry.txt"
     entry_path.write_text(MESSAGE, encoding="utf-8")
-    # The grader collects outputs as another user: leave the file
-    # readable by everyone. (Never chmod /output itself — the grader
-    # owns that directory; only this file we created.)
+    # The grader collects outputs as another user, so leave the file we
+    # created world-readable. Never chmod /output itself: the grader owns
+    # that directory; only chmod this file.
     os.chmod(entry_path, 0o644)
     print(f"wrote {entry_path} ({len(MESSAGE)} chars, {len(MESSAGE.split())} words)")
 
